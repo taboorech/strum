@@ -1,4 +1,4 @@
-// Струм: electricity as a game — lessons with live circuit puzzles, from the first lamp to the
+// Strum: electricity as a game — lessons with live circuit puzzles, from the first lamp to the
 // wiring of a flat. Three branches: the basics, electronics and the electrician's work.
 
 import { NavigationBar } from 'expo-navigation-bar';
