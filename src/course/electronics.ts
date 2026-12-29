@@ -31,7 +31,7 @@ const divider = (goals = false) =>
 const lampLoop = (looseTop = false) => [
   battery('0,1', '0,2', 6),
   wires('0,1 0,0 1,0'),
-  looseTop ? wires('1,0 2,0', { loose: true, id: 'дріт' }) : wires('1,0 2,0'),
+  looseTop ? wires('1,0 2,0', { loose: true, id: 'wire' }) : wires('1,0 2,0'),
   wires('2,0 2,1'),
   lamp('2,1', '2,2', 'Л1'),
   wires('2,2 2,3 0,3 0,2'),
@@ -171,7 +171,7 @@ export const ELECTRONICS: Unit[] = [
                 { kind: 'range', part: 'A', quantity: 'current', min: 0.4, max: 0.6, text: 'Амперметр показує струм лампи (≈ 0,5 А)' },
               ],
               hint: 'Спершу гумкою прибери дріт між двома верхніми точками, потім обери амперметр і торкнись того самого місця.',
-              solution: { remove: ['дріт'], add: [ammeter('1,0', '2,0')] },
+              solution: { remove: ['wire'], add: [ammeter('1,0', '2,0')] },
             }),
             'Лампа на 6 В і 3 Вт споживає 3 / 6 = 0,5 А.',
           ),

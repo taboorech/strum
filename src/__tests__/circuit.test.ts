@@ -70,7 +70,7 @@ describe('goals', () => {
       { kind: 'phaseSwitched' as const, text: '' },
       { kind: 'colors' as const, text: '' },
     ];
-    expect(checkCircuit(inPhase, goals)).toEqual({ met: [true, true, true], problems: [], solved: true });
+    expect(checkCircuit(inPhase, goals)).toEqual({ met: [true, true, true], short: false, problems: [], solved: true });
     const inNeutral = [...base, ...wires('0,0 1,0 2,0 3,0', { conductor: 'L' }), ...wires('3,1 2,1', { conductor: 'N' }), sw('2,1', '1,1', 'К1'), ...wires('1,1 0,1', { conductor: 'N' })];
     expect(checkCircuit(inNeutral, goals).met).toEqual([true, false, true]);
     const wrongColour = inPhase.map((p) => (p.kind === 'wire' && p.conductor === 'N' ? { ...p, conductor: 'L' as const } : p));

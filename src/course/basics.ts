@@ -274,11 +274,11 @@ export const BASICS: Unit[] = [
           ),
           build(
             'Хтось залишив зайвий дріт, і в колі коротке замикання. Прибери його гумкою, щоб лампа засвітилася.',
-            puzzle(5, 4, [battery('0,1', '0,2', 6), wires('0,1 0,0 4,0 4,1'), lamp('4,1', '4,2', 'Л1'), wires('4,2 4,3 0,3 0,2'), wires('2,0 2,1', { loose: true, id: 'КЗ1' }), wires('2,1 2,2', { loose: true, id: 'КЗ2' }), wires('2,2 2,3', { loose: true, id: 'КЗ3' })], {
+            puzzle(5, 4, [battery('0,1', '0,2', 6), wires('0,1 0,0 4,0 4,1'), lamp('4,1', '4,2', 'Л1'), wires('4,2 4,3 0,3 0,2'), wires('2,0 2,1', { loose: true, id: 'short1' }), wires('2,1 2,2', { loose: true, id: 'short2' }), wires('2,2 2,3', { loose: true, id: 'short3' })], {
               tools: [{ kind: 'eraser' }],
               goals: [{ kind: 'lit', part: 'Л1', text: 'Лампа Л1 світить' }],
               hint: 'Шукай дріт, що з’єднує верхній і нижній дроти напряму, минаючи лампу. Досить розірвати його в одному місці.',
-              solution: { remove: ['КЗ2'] },
+              solution: { remove: ['short2'] },
             }),
           ),
           choice(

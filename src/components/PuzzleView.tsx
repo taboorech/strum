@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { solve } from '../circuit/build';
-import { checkCircuit } from '../circuit/goals';
+import { checkCircuit, SHORT } from '../circuit/goals';
 import { key, simulate, switchVariables } from '../circuit/sim';
 import type { Part, Point, Puzzle, SwitchState, Tool } from '../circuit/types';
 import { makeStyles, readableOn, useColors } from '../theme';
@@ -240,14 +240,13 @@ export function PuzzleView({ puzzle, onSolved, onReveal, width }: Props) {
               <Text style={[styles.goalText, check.met[i] && { color: colors.good }]}>{goal.text}</Text>
             </View>
           ))}
-          {check.problems
-            .filter((p) => !(result.short && p.startsWith('Коротке')))
-            .map((p) => (
-              <View key={p} style={styles.goal}>
-                <Icon name="warning" size={20} color={colors.bad} />
-                <Text style={[styles.goalText, { color: colors.bad }]}>{p}</Text>
-              </View>
-            ))}
+          {/* A short in the switches' current position already has the banner above. */}
+          {[...(check.short && !result.short ? [SHORT] : []), ...check.problems].map((p) => (
+            <View key={p} style={styles.goal}>
+              <Icon name="warning" size={20} color={colors.bad} />
+              <Text style={[styles.goalText, { color: colors.bad }]}>{p}</Text>
+            </View>
+          ))}
         </View>
       )}
 

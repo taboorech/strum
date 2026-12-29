@@ -11,7 +11,9 @@ const FULL = 0.8;
 export interface Check {
   /** Per goal, in order: met or not. */
   met: boolean[];
-  /** What went wrong regardless of the goals: "Коротке замикання". */
+  /** A short circuit in some position of the switches. */
+  short: boolean;
+  /** Anything else that went wrong regardless of the goals: something burnt or blown. */
   problems: string[];
   solved: boolean;
 }
@@ -107,9 +109,10 @@ export function checkCircuit(parts: Part[], goals: Goal[]): Check {
 
   // Never allowed, in any position of the switches.
   const problems: string[] = [];
+  let short = false;
   for (const state of states.length ? states : [{}]) {
     const r = sim(state);
-    if (r.short && !problems.includes(SHORT)) problems.push(SHORT);
+    if (r.short) short = true;
     for (const p of parts) {
       const s = r.parts[p.id];
       if (s?.blown) {
@@ -122,7 +125,7 @@ export function checkCircuit(parts: Part[], goals: Goal[]): Check {
       }
     }
   }
-  return { met, problems, solved: goals.length > 0 && met.every(Boolean) && problems.length === 0 };
+  return { met, short, problems, solved: goals.length > 0 && met.every(Boolean) && !short && problems.length === 0 };
 }
 
 export const SHORT = 'Коротке замикання!';

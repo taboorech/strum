@@ -18,7 +18,7 @@ describe('course', () => {
     expect(puzzle.goals?.length).toBeGreaterThan(0);
     expect(checkCircuit(puzzle.parts, puzzle.goals!).solved).toBe(false);
     const check = checkCircuit(solve(puzzle), puzzle.goals!);
-    expect({ met: check.met, problems: check.problems }).toEqual({ met: puzzle.goals!.map(() => true), problems: [] });
+    expect({ met: check.met, short: check.short, problems: check.problems }).toEqual({ met: puzzle.goals!.map(() => true), short: false, problems: [] });
   });
 
   it.each(steps.filter((s) => s.step.type === 'info' && s.step.circuit).map((s) => [s.where, s.step] as const))('%s: the illustration has no short circuit', (_, step) => {

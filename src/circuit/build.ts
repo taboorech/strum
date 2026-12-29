@@ -57,7 +57,7 @@ export const fuse = (a: string, b: string, amps: number, label = 'F', options?: 
 export const voltmeter = (a: string, b: string, label = 'V') => part('voltmeter', [a, b], { label });
 export const ammeter = (a: string, b: string, label = 'A') => part('ammeter', [a, b], { label });
 /** The panel of a flat: L, N, PE in a row. */
-export const mains = (l: string, n: string, pe: string) => part('mains', [l, n, pe], { id: 'мережа', value: 230 });
+export const mains = (l: string, n: string, pe: string) => part('mains', [l, n, pe], { id: 'mains', value: 230 });
 export const socket = (l: string, n: string, pe: string, label = 'Розетка') => part('socket', [l, n, pe], { label });
 /** A 230 V lamp. */
 export const lamp230 = (a: string, b: string, label: string, watts = 60) => lamp(a, b, label, { volts: 230, watts });
